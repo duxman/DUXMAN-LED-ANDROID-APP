@@ -1,22 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Theme.DuxmanLedNext" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
-        <item name="colorPrimary">@color/color_primary</item>
-        <item name="colorPrimaryVariant">@color/color_primary_variant</item>
-        <item name="colorSecondary">@color/color_accent</item>
-        <item name="android:statusBarColor">@color/color_primary_variant</item>
+    <style name="Theme.Esp32ControlHub" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#070B14</item>
+        <item name="android:navigationBarColor">#070B14</item>
     </style>
-
-    <style name="Theme.DuxmanLedNext.NoActionBar">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
-    </style>
-
-    <style name="Theme.DuxmanLedNext.AppBarOverlay"
-        parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
-
-    <style name="Theme.DuxmanLedNext.PopupOverlay"
-        parent="ThemeOverlay.AppCompat.Light" />
-
 </resources>

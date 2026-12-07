@@ -1,0 +1,5 @@
+R_DEF: Internal format may change without notice
+local
+drawable ic_launcher_chip
+string app_name
+style Theme.Esp32ControlHub

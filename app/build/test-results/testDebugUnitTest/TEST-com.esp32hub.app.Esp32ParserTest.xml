@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.esp32hub.app.Esp32ParserTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-07T20:06:55.730Z" hostname="DUXMAN-PORT" time="0.338">
+  <properties/>
+  <testcase name="sendsGetAndPatchV1StateRequests" classname="com.esp32hub.app.Esp32ParserTest" time="0.331"/>
+  <testcase name="normalizesDeviceHostAndUrlsAndUsesV1StateDefaults" classname="com.esp32hub.app.Esp32ParserTest" time="0.0"/>
+  <testcase name="parsesDuxmanLedNextV1StatePayload" classname="com.esp32hub.app.Esp32ParserTest" time="0.004"/>
+  <testcase name="ignoresLegacyDemoDevicesWhenDecodingJson" classname="com.esp32hub.app.Esp32ParserTest" time="0.001"/>
+  <testcase name="parsesPlainTextStates" classname="com.esp32hub.app.Esp32ParserTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

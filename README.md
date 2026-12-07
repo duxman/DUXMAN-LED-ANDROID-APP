@@ -1,56 +1,21 @@
-# DUXMAN LED Next — App Android
+# DuxmanLedNext Hub — App Nativa Android (Kotlin + Jetpack Compose)
 
-App Android para controlar y monitorizar los controladores DUXMAN LED Next desde la red local.
+Aplicación nativa Android para gestionar tus dispositivos **ESP32** en la red local Wi-Fi:
+- **Sin restricciones CORS ni Mixed Content**: comunicación HTTP directa (`HttpURLConnection` + `usesCleartextTraffic="true"`) contra `http://192.168.x.x` y nombres `.local`.
+- **Visor WebView nativo integrado**: abre la página web de configuración de cada ESP32 dentro de la propia app (o en el navegador externo con un toque).
+- **Autodescubrimiento mDNS nativo (`NsdManager`)** para servicios `_http._tcp.` + **Escáner IP por subred**.
+- **Encendido / Apagado** (individual y en lote) compatible con endpoints REST JSON, rutas GET simples (`/on`, `/off`), query params (`/relay?state=1|0`) o rutas personalizadas.
+- **Estado actual y telemetría** en tiempo real (En línea / Sin conexión, Encendido / Apagado, RSSI, temperatura, tiempo activo) + **Modo Demo**.
 
-## Funcionalidades
+## Cómo compilar el APK
 
-- **Lista de controladores**: muestra todos los controladores configurados con su estado (en línea / fuera de línea).
-- **Comprobación de estado**: al abrir la app y al arrastrar para actualizar, consulta `/api/v1/state` de cada controlador para verificar si está accesible.
-- **Visor web a pantalla completa**: al pulsar sobre un controlador se abre su interfaz web integrada en la app.
-- **Añadir controladores**: botón flotante (＋) → introducir nombre e IP/hostname.
-- **Eliminar controladores**: botón de papelera en cada tarjeta → confirmación.
-
-## Requisitos
-
-- Android 7.0+ (API 24)
-- Red local WiFi compartida con los controladores
-- Los controladores deben estar accesibles en HTTP (puerto 80)
-
-## Compilar
-
-Requiere Android Studio (Hedgehog o superior) o Gradle 8.4+ con JDK 17.
-
-```bash
-cd projects/android-app
-./gradlew assembleDebug
-```
-
-El APK de debug se genera en `app/build/outputs/apk/debug/`.
-
-## Estructura del proyecto
-
-```
-projects/android-app/
-├── app/src/main/
-│   ├── AndroidManifest.xml
-│   ├── java/com/duxman/lednext/
-│   │   ├── data/Controller.kt          # Modelo de datos
-│   │   ├── network/StatusChecker.kt    # Comprobación de estado HTTP
-│   │   ├── repository/ControllerRepository.kt  # Persistencia (SharedPreferences)
-│   │   └── ui/
-│   │       ├── MainActivity.kt         # Lista de controladores
-│   │       ├── MainViewModel.kt        # ViewModel (coroutines)
-│   │       ├── ControllerAdapter.kt    # RecyclerView adapter
-│   │       └── WebViewActivity.kt      # Visor web a pantalla completa
-│   └── res/
-│       ├── layout/                     # Layouts XML
-│       ├── values/                     # Colores, strings, temas
-│       ├── drawable/                   # Icono de estado, launcher
-│       └── menu/                       # Menú de acción (actualizar)
-└── build.gradle / settings.gradle
-```
-
-## API del firmware
-
-La app usa el endpoint `GET /api/v1/state` para determinar si el controlador está en línea.
-Al abrir el visor web, carga `http://<ip>/` donde se sirve la interfaz completa del firmware.
+1. Abre la carpeta `esp32-hub-android` en **Android Studio** (Meerkat o superior) con el **Android SDK (API 35)** instalado.
+2. Espera a que Gradle sincronice las dependencias (o genera el wrapper con `gradle wrapper` si compilas por terminal).
+3. Para generar el APK de depuración:
+   - Desde Android Studio: **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
+   - Por línea de comandos (con `ANDROID_HOME` configurado):
+     ```bash
+     ./gradlew assembleDebug
+     ```
+   El APK quedará en `app/build/outputs/apk/debug/app-debug.apk`.
+4. Instala en tu móvil Android por USB (`adb install app/build/outputs/apk/debug/app-debug.apk`) o copiando el APK al teléfono.
